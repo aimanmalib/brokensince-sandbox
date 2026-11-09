@@ -1,7 +1,7 @@
 """tinystats: a few descriptive statistics in plain Python."""
 
-__version__ = "0.1.0"
-__all__ = ['mean', 'median', 'clamp']
+__version__ = "0.2.0"
+__all__ = ['mean', 'median', 'clamp', 'percentile']
 
 def mean(xs):
     """Arithmetic mean of a non-empty sequence."""
@@ -28,3 +28,16 @@ def clamp(x, lo, hi):
     if lo > hi:
         raise ValueError("lo must be <= hi")
     return max(lo, min(x, hi))
+
+
+def percentile(xs, q):
+    """q-th percentile (0..100) with linear interpolation between closest ranks."""
+    s = sorted(xs)
+    if not s:
+        raise ValueError("percentile() of empty data")
+    if not 0 <= q <= 100:
+        raise ValueError("q must be in [0, 100]")
+    pos = (len(s) - 1) * q / 100
+    lo = int(pos)
+    hi = min(lo + 1, len(s) - 1)
+    return s[lo] + (s[hi] - s[lo]) * (pos - lo)
