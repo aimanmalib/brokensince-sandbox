@@ -1,7 +1,7 @@
 """tinystats: a few descriptive statistics in plain Python."""
 
 __version__ = "0.2.0"
-__all__ = ['mean', 'median', 'clamp', 'percentile']
+__all__ = ['mean', 'median', 'clamp', 'percentile', 'mode']
 
 def mean(xs):
     """Arithmetic mean of a non-empty sequence."""
@@ -41,3 +41,13 @@ def percentile(xs, q):
     lo = int(pos)
     hi = min(lo + 1, len(s) - 1)
     return s[lo] + (s[hi] - s[lo]) * (pos - lo)
+
+
+def mode(xs):
+    """Most common value; the first one seen wins a tie."""
+    counts = {}
+    for x in xs:
+        counts[x] = counts.get(x, 0) + 1
+    if not counts:
+        raise ValueError("mode() of empty data")
+    return max(counts, key=counts.get)
