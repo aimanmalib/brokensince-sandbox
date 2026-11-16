@@ -1,5 +1,5 @@
 [project]
 name = "tinystats"
-version = "0.2.0"
+version = "0.3.0"
 description = "A few descriptive statistics in plain Python (a demo project for BrokenSince)."
 requires-python = ">=3.10"
