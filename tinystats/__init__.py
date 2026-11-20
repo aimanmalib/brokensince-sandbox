@@ -1,7 +1,7 @@
 """tinystats: a few descriptive statistics in plain Python."""
 
 __version__ = "0.3.0"
-__all__ = ['mean', 'median', 'clamp', 'percentile', 'mode']
+__all__ = ['mean', 'median', 'clamp', 'percentile', 'mode', 'variance']
 
 def mean(xs):
     """Arithmetic mean of a non-empty sequence."""
@@ -47,3 +47,12 @@ def mode(xs):
     if not counts:
         raise ValueError("mode() of empty data")
     return max(counts, key=counts.get)
+
+
+def variance(xs):
+    """Sample variance (n - 1 in the denominator)."""
+    xs = list(xs)
+    if len(xs) < 2:
+        raise ValueError("variance() needs at least two values")
+    m = mean(xs)
+    return sum((x - m) ** 2 for x in xs) / (len(xs) - 1)
