@@ -35,8 +35,7 @@ def percentile(xs, q):
         raise ValueError("q must be in [0, 100]")
     pos = (len(s) - 1) * q / 100
     lo = int(pos)
-    hi = min(lo + 1, len(s) - 1)
-    return s[lo] + (s[hi] - s[lo]) * (pos - lo)
+    return s[lo] + (s[lo + 1] - s[lo]) * (pos - lo)
 
 
 def mode(xs):
