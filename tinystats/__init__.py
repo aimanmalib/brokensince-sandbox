@@ -1,7 +1,7 @@
 """tinystats: a few descriptive statistics in plain Python."""
 
 __version__ = "0.4.0"
-__all__ = ['mean', 'median', 'clamp', 'percentile', 'mode', 'variance']
+__all__ = ['mean', 'median', 'clamp', 'percentile', 'mode', 'variance', 'stdev']
 
 def mean(xs):
     """Arithmetic mean of a non-empty sequence."""
@@ -55,3 +55,8 @@ def variance(xs):
         raise ValueError("variance() needs at least two values")
     m = mean(xs)
     return sum((x - m) ** 2 for x in xs) / (len(xs) - 1)
+
+
+def stdev(xs):
+    """Sample standard deviation."""
+    return variance(xs) ** 0.5
