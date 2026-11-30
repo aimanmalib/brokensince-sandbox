@@ -1,6 +1,6 @@
 """tinystats: a few descriptive statistics in plain Python."""
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 __all__ = ['mean', 'median', 'clamp', 'percentile', 'mode', 'variance', 'stdev']
 
 def mean(xs):
