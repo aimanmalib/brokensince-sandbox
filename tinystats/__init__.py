@@ -16,7 +16,11 @@ def median(xs):
     s = sorted(xs)
     if not s:
         raise ValueError("median() of empty data")
-    return s[len(s) // 2]
+    n = len(s)
+    mid = n // 2
+    if n % 2:
+        return s[mid]
+    return (s[mid - 1] + s[mid]) / 2
 
 
 def clamp(x, lo, hi):
