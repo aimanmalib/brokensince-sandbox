@@ -38,12 +38,12 @@ You need Docker, [uv](https://docs.astral.sh/uv/) and the GitHub CLI (`gh auth l
 gh repo fork aimanmalib/brokensince-sandbox --clone && cd brokensince-sandbox
 git fetch --tags upstream && git push origin --tags
 uv pip install --target .cache/deps --python-version 3.12 --python-platform x86_64-unknown-linux-gnu pytest==8.3.4
-BS="uv run --with brokensince@git+https://github.com/aimanmalib/brokensince python agent/approval_bot.py --repo <you>/brokensince-sandbox"
+bs() { uv run -q --no-project --with 'brokensince @ git+https://github.com/aimanmalib/brokensince' python agent/approval_bot.py --repo <you>/brokensince-sandbox "$@"; }
 gh issue create --label bug --title "median of an even list" --body $'```python\nfrom tinystats import median\nassert median([1, 2, 3, 4]) == 2.5\n```'
-$BS propose     # posts the evidence and the proposal, labels the issue awaiting-approval
-$BS act         # nothing happens yet
+bs propose     # posts the evidence and the proposal, labels the issue awaiting-approval
+bs act         # nothing happens yet
 gh issue comment <n> --body /approve
-$BS act         # opens the pull request
+bs act         # opens the pull request
 ```
 
 (Create the `bug` label first if your fork has none: `gh label create bug`.)
