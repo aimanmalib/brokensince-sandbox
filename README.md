@@ -27,6 +27,8 @@ Run recorded on 7 December 2026: issue #1 was approved and got
 [pull request #3](https://github.com/aimanmalib/brokensince-sandbox/pull/3); issue #2 was not approved, so the bot left it alone.
 Recording: [demo.mp4 in the release](https://github.com/aimanmalib/brokensince-sandbox/releases/tag/demo-20261207).
 
+![Terminal recording: propose, act before approval does nothing, /approve on issue 1, act opens pull request 3](https://github.com/aimanmalib/brokensince-sandbox/releases/download/demo-20261207/demo.gif)
+
 The bot prints BrokenSince's status words, which are Malay: `lulus` = pass, `gagal` = fail, `lain` = other (here an
 `ImportError` on `v0.1.0`, which has no `percentile`; such a run bounds the range and never counts as evidence).
 
