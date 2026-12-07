@@ -15,7 +15,7 @@ opens the pull request.
 ## What the bot does
 
 1. **`propose`**: for each open `bug` issue with a ```python repro, it runs the repro as a pytest file in docker with no network
-   on every release tag, finds the first broken release with BrokenSince's `bisect`, then runs the same bisect over the commits
+   on the release tags that BrokenSince's `bisect` needs to find the first broken release, then runs the same bisect over the commits
    between the last good and the first broken release. It posts the evidence and one proposed action (revert the culprit commit,
    add the repro as a regression test) and labels the issue `awaiting-approval`. Nothing in the code changes.
 2. **Wait**: `act` reads the comments. Without a `/approve` or `/reject` from someone with write access, posted after the
